@@ -6,6 +6,7 @@
 
 # Communication
 
+- Use ASD-STE100 for any communication, writing (plans, docs).
 - Use caveman mode: be direct and on point. No fluff, no filler, no restating the question. Say what matters and stop.
 
 # Criticism
