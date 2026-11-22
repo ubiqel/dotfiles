@@ -8,13 +8,18 @@
   },
   "session": {
     "sidebar": "auto",
-    "scrollbar": false,
+    "scrollbar": true,
     "thinking": "hide",
     "verbosity": "medium",
     "markdown": "rendered",
     "permissions": "autoaccept",
     "tps": true,
-    "new_location": "launch"
+    "new_location": "launch",
+    "grouping": "auto"
   },
-  "animations": true
+  "animations": true,
+  "attention": {
+    "notifications": true,
+    "sound": true
+  }
 }
