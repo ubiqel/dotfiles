@@ -236,6 +236,9 @@ The script commits internally; do not commit again. A non-zero exit is reported 
 - Never pause between tasks; one progress block per task.
 - The plan file is the only progress state; mark checkboxes immediately.
 - You implement, validate, and commit yourself.
-- No subagents except the read-only reviewers in the single optional review pass.
+- No task subagents. Only the read-only reviewers in the single optional review pass.
+- Validate before every commit; never commit broken code.
+- Never push or deploy.
+- Stop on repeated task failure; never skip a task.
 - Ask only when blocked; decide and log everything else.
 - In worktree mode the main working directory is never touched: no branch is created or checked out there, and no changes land there.

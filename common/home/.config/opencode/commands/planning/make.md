@@ -1,6 +1,6 @@
 ---
 description: Create structured implementation plan in docs/plans/
-agent: planner
+agent: build
 ---
 
 # Implementation Plan Creation
@@ -32,6 +32,20 @@ when the user asks to add, show, or clear custom planning rules, handle these op
 project-level rules (`.opencode/planning-rules.md`) take precedence over user-level rules (`~/.config/opencode/planning-rules.md`). when both non-empty files exist, only project-level rules are loaded. empty files are treated as absent and fall through to the next level. see `~/.config/opencode/skills/exec/references/custom-rules.md` for full documentation on the rules mechanism.
 
 **CRITICAL: this command must NEVER modify its own files (commands, skills, agents, scripts, references). the ONLY files it may create or modify for rules management are `.opencode/planning-rules.md` and `~/.config/opencode/planning-rules.md`. if the user asks to change the workflow's behavior, create a plan for it — do not edit skill files directly.**
+
+## planning boundary
+
+- Edit only plan files under `docs/plans/**`. Never edit project code, tests, configs, or docs outside `docs/plans/`.
+- Never implement code while planning.
+- Do not run destructive shell commands. Read-only inspection is fine.
+- Do not modify this command, the skills, the agents, or the scripts.
+
+## plan lifecycle
+
+- Live plans stay at the root of `docs/plans/`.
+- Completed plans move to `docs/plans/completed/` during execution.
+- Checkboxes are the only progress state: `[x]` done, `➕` new task, `⚠️` blocker.
+- No index, no status field, no dismissed state.
 
 ## step 0: parse intent and gather context
 
@@ -286,7 +300,9 @@ Example (NOTICE: Files block + tests as separate checklist items):
 
 ## step 3: next steps
 
-after creating the file, tell user: "created plan: `docs/plans/yyyymmdd-<task-name>.md`"
+after creating the file, run `git status --porcelain` and report every changed file outside `docs/plans/`.
+
+then tell user: "created plan: `docs/plans/yyyymmdd-<task-name>.md`"
 
 then use the `question` tool:
 
@@ -296,6 +312,7 @@ then use the `question` tool:
     "question": "Plan created. What's next?",
     "header": "Next step",
     "options": [
+      {"label": "Interactive review", "description": "Comment on the plan in OpenCode's Review view and revise it"},
       {"label": "Auto review", "description": "Run the plan-review subagent against this plan"},
       {"label": "Implement", "description": "Commit plan and start implementing"},
       {"label": "Done", "description": "Commit plan, no further action"}
@@ -305,7 +322,18 @@ then use the `question` tool:
 }
 ```
 
-- **Auto review**: launch the `plan-review` subagent with the `subagent` tool, `agent: "plan-review"`, passing the plan file path. Show each finding with your own assessment. The reviewer did not see this conversation, so a finding may already be settled by what the user decided, or be noise. Ask the user which findings to apply with the `question` tool, `multiple: true`: each question offers at most 3 findings plus a "None of these" option. With more findings, ask several questions in one call, and further calls past 4 questions. Every finding is offered, none dropped to fit. Revise the plan file for the selected findings.
+- **Interactive review**: use the native OpenCode Review view:
+  1. stage the new plan so it appears in the Review view: `git add docs/plans/<file>`. Use the All or Uncommitted scope.
+  2. tell the user to open the Review view, add line comments to the plan, and send the comments.
+  3. wait for the user's message. treat each line comment as a requested change.
+  4. revise the plan file. re-stage it with `git add docs/plans/<file>`.
+  5. ask for another review. repeat until the user says the plan is clean or sends no comments.
+  6. do not commit during the review loop. the Implement option commits the plan.
+  7. fallback when the current client has no line-comment Review view: copy the plan to `/tmp/opencode/plan-review-<name>.md`; ask the user to edit the real plan in `$EDITOR`; wait; run `diff -u /tmp/opencode/plan-review-<name>.md docs/plans/<file>`; revise the plan for each difference; copy the plan to the temp file again; repeat from the copy step.
+  8. no overlay script, no `revdiff`, no `plan-annotate.py`.
+
+  When the loop completes, ask again with the remaining options (minus "Interactive review").
+- **Auto review**: launch the `plan-review` subagent with the `subagent` tool, `agent: "plan-review"`, passing the plan file path. Show each finding with your own assessment. The reviewer did not see this conversation, so a finding may already be settled by what the user decided, or be noise. Ask the user which findings to apply with the `question` tool, `multiple: true`: each question offers at most 3 findings plus a "None of these" option. With more findings, ask several questions in one call, and further calls past 4 questions. Every finding is offered, none dropped to fit. Revise the plan file for the selected findings. If no issues are found, tell the user the plan is clean.
 
   After review completes, ask again with the same options (minus "Auto review").
 - **Implement**: commit plan with message like "docs: add <topic> implementation plan", then ask implementation mode:
@@ -315,7 +343,7 @@ then use the `question` tool:
       "question": "Implementation mode?",
       "header": "Mode",
       "options": [
-        {"label": "Interactive", "description": "Switch to build and implement task by task"},
+        {"label": "Interactive", "description": "Implement task by task in this session"},
         {"label": "Autonomous", "description": "Run /planning/exec for orchestrated execution with reviews"},
         {"label": "Fast", "description": "Run /planning/exec-fast for uninterrupted, single-context execution with an optional one-pass review"}
       ],
@@ -323,7 +351,7 @@ then use the `question` tool:
     }]
   }
   ```
-  - **Interactive**: tell the user to switch to the `build` agent and implement task 1. The planner cannot edit code. Track progress in the plan checkboxes, marking items `[x]` immediately (do not batch).
+  - **Interactive**: continue in this session and implement task 1. Track progress in the plan checkboxes, marking items `[x]` immediately (do not batch).
   - **Autonomous**: tell the user to run `/planning/exec <plan-file-path>`. Do not try to invoke the command yourself.
   - **Fast**: tell the user to run `/planning/exec-fast <plan-file-path>` for uninterrupted single-context execution with an optional one-pass review. Do not try to invoke the command yourself.
 - **Done**: commit plan with message like "docs: add <topic> implementation plan", stop

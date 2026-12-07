@@ -110,10 +110,11 @@ In BOTH cases: invoke the `question` tool **now**, do not generate text first, d
 
 ### Step 3. Task list
 
-The plan is the task list. There is no separate todo tool in this workflow.
+The plan is the task list for task work. There is no separate todo tool in this workflow.
 
-- Each `### Task N:` section plus the review phases is tracked directly in the plan.
-- Mark completed checkboxes `[x]` immediately; add newly discovered tasks with `➕`; add blockers with `⚠️`.
+- Each `### Task N:` section is tracked by its checkboxes. The task subagent marks its own items `[x]` immediately, adds newly discovered tasks with `➕`, and adds blockers with `⚠️`.
+- You do not edit the plan file in this phase. Read it after every subagent to find the next open task and to verify success.
+- The review phases and finalize are tracked in the progress file, not in the plan.
 - Do not create a second task list that can drift from the plan. The plan checkboxes and the progress file are the only progress state.
 
 ### Step 4. Create branch
@@ -152,10 +153,11 @@ Repeat until no `[ ]` checkboxes remain in any Task section:
      ```
 5. **Spawn a subagent** using the `subagent` tool with:
    - `agent: "implementer"`
+   - `description: "Task N: <title>"`
    - The task prompt from `prompts/task.md`, with all placeholders substituted as described in the Placeholder Substitution section above (including `USER_RULES`)
 6. **After subagent returns**, re-read the plan file and check if that task's checkboxes are now `[x]`
    - If yes — task succeeded, continue loop
-   - If no — **retry** with a fresh subagent for the same task up to 1 time. If the retry fails, stop and report failure to user
+   - If no — **retry** with a fresh subagent for the same task up to 1 time. Before the retry, log the failure to the progress file: `bash ~/.config/opencode/skills/exec/scripts/append-progress.sh <progress-file> "[task] Task N: <title> — FAILED (retry 1)"`. If the retry fails, log it and stop, reporting failure to user
 7. **Report to user**: "Task N completed" (one line). The task subagent logs details to the progress file.
 
 CRITICAL: Spawn exactly ONE task subagent per iteration and WAIT for it to return before starting the next. NEVER batch-spawn multiple task subagents in a single message. Plan tasks are ordered and interdependent — later tasks build on the files earlier tasks create, and every task subagent edits the same plan-file checkboxes and overlapping source files, so running them in parallel corrupts the plan and the working tree. The "launch in a single message for parallel execution" instruction applies ONLY to the review phases (steps 7 and 9), never to this task loop.
@@ -174,7 +176,7 @@ Report to user: "--- Review phase 1: comprehensive ---"
 
 Loop up to 5 times. Track the current iteration number:
 
-1. **Read review.md as a playbook (NOT as a subagent prompt)** — resolve `prompts/review.md` through the override chain and read it from this main session. It tells YOU (the orchestrator) which specialist agents to fan out for the current `REVIEW_PHASE`. Substitute `DEFAULT_BRANCH`, `PLAN_FILE_PATH`, `PROGRESS_FILE_PATH`, `~/.config/opencode`, and `REVIEW_PHASE` in the resolved content. Then follow the playbook FROM THIS SESSION: launch the specified `subagent` calls in a single message for parallel execution. Subagents cannot launch more subagents, so the fanout MUST be initiated from the main orchestrator.
+1. **Read review.md as a playbook (NOT as a subagent prompt)** — resolve `prompts/review.md` through the override chain and read it from this main session. It tells YOU (the orchestrator) which specialist agents to fan out for the current `REVIEW_PHASE`. Substitute `DEFAULT_BRANCH`, `PLAN_FILE_PATH`, `PROGRESS_FILE_PATH`, `RESOLVE_SCRIPT`, `PLUGIN_DATA_DIR`, and `REVIEW_PHASE` in the resolved content. Then follow the playbook FROM THIS SESSION: launch the specified `subagent` calls in a single message for parallel execution. Subagents cannot launch more subagents, so the fanout MUST be initiated from the main orchestrator.
    - **Iteration 1**: set `REVIEW_PHASE` to `comprehensive`. Per the playbook, launch 5 parallel review agents (quality, implementation, testing, simplification, documentation).
    - **Iteration 2 and later**: set `REVIEW_PHASE` to `critical`. Per the playbook, launch 2 parallel review agents (quality, implementation) focused on critical/major issues only. Before this iteration, report to user: "--- Review phase 1: critical re-check (iteration N) ---"
 
@@ -184,7 +186,7 @@ Loop up to 5 times. Track the current iteration number:
 
 3. **If ALL agents reported zero issues** → report "Review phase 1: clean" and proceed to the next phase.
 
-4. **Spawn a fixer agent** — resolve `prompts/fixer.md` through the override chain. Launch with `agent: "implementer"`. Pass the FULL unedited review output as FINDINGS_LIST — the fixer decides what's real, not you.
+4. **Spawn a fixer agent** — resolve `prompts/fixer.md` through the override chain. Launch with `agent: "implementer"` and `description: "Fixer - review phase 1"`. Pass the FULL unedited review output as FINDINGS_LIST — the fixer decides what's real, not you.
 
 5. **After fixer returns** → show the "FIXES:" section to the user. Report "Review phase 1: iteration N fixes applied". Check for uncommitted changes: `git status --porcelain`. If output is non-empty, show every reported path and warn that these uncommitted changes are absent from the committed branch diff used by the next review. This is report-only: do not retry, abort, or commit leftovers because of this check. Loop back to step 1.
 
@@ -196,7 +198,7 @@ Report to user: "--- Review phase 2: code smells analysis ---"
 
 Run once (no loop):
 
-1. **Spawn a smells agent** — resolve `agents/smells.txt` through the override chain. Launch one `subagent` call with `agent: "reviewer"` and the resolved agent prompt.
+1. **Spawn a smells agent** — resolve `agents/smells.txt` through the override chain. Launch one `subagent` call with `agent: "reviewer"`, `description: "Smells review"`, and the resolved agent prompt.
 
 2. **Collect findings** — after the agent returns, report to user with a compact list of findings (one line per finding). Log findings to progress file:
    `bash ~/.config/opencode/skills/exec/scripts/append-progress.sh <progress-file> "review phase 2: findings"`
@@ -204,7 +206,7 @@ Run once (no loop):
 
 3. **If no issues found** → report "Smells analysis: clean" and proceed to the next phase.
 
-4. **Spawn a fixer agent** — resolve `prompts/fixer.md` through the override chain. Launch with `agent: "implementer"`. Pass the FULL smells output as FINDINGS_LIST.
+4. **Spawn a fixer agent** — resolve `prompts/fixer.md` through the override chain. Launch with `agent: "implementer"` and `description: "Fixer - smells"`. Pass the FULL smells output as FINDINGS_LIST.
 
 5. **After fixer returns** → report fixes to user. Check for uncommitted changes: `git status --porcelain`. If output is non-empty, show every reported path and warn that these uncommitted changes are absent from the committed branch diff used by the next review. This is report-only: do not retry, abort, or commit leftovers because of this check. Proceed to the next phase.
 
@@ -212,7 +214,7 @@ Run once (no loop):
 
 Report to user: "--- Review phase 3: critical/major only (single pass) ---"
 
-Same structure as step 7 but with `REVIEW_PHASE` set to `critical`. Resolve `prompts/review.md` and follow its playbook FROM THIS MAIN SESSION — launch 2 parallel `reviewer` subagents (quality, implementation) focusing on critical/major issues only. Subagents cannot launch more subagents, so the fanout MUST be initiated from the main orchestrator. Same fixer flow — pass findings to fixer, show FIXES to user.
+Same structure as step 7 but with `REVIEW_PHASE` set to `critical`. Resolve `prompts/review.md` and follow its playbook FROM THIS MAIN SESSION — launch 2 parallel `reviewer` subagents (quality, implementation) focusing on critical/major issues only, with descriptions such as `Quality critical review` and `Implementation critical review`. Subagents cannot launch more subagents, so the fanout MUST be initiated from the main orchestrator. Same fixer flow — pass findings to fixer, show FIXES to user.
 
 ### Step 10. Finalize
 
@@ -220,7 +222,7 @@ After all reviews pass, rebase and clean up commits. Finalize always runs — ne
 
 Report to user: "--- Finalize: rebase and clean up commits ---"
 
-Spawn one `subagent` with `agent: "implementer"` and the prompt from `prompts/finalizer.md`. Replace `DEFAULT_BRANCH`, `PLAN_FILE_PATH`, and `PROGRESS_FILE_PATH`.
+Spawn one `subagent` with `agent: "implementer"`, `description: "Finalize"`, and the prompt from `prompts/finalizer.md`. Replace `DEFAULT_BRANCH`, `PLAN_FILE_PATH`, and `PROGRESS_FILE_PATH`.
 
 This is best-effort — if rebase fails, report the issue but don't block completion.
 
@@ -245,6 +247,9 @@ python3 ~/.config/opencode/skills/exec/scripts/stats.py "$OPENCODE_SESSION_ID" <
 
 ## Key rules
 
+- You are the orchestrator: never edit code yourself, and never read code to debug it. Retry the subagent with the error details.
+- Spawn exactly one `implementer` per task and wait for it to return. Review phases fan out in parallel; task work never does.
+- Verify success by the plan checkboxes and actual lint/test runs, not by subagent reports.
 - Each subagent gets a fresh context — no accumulated state from previous tasks
 - Parent session only tracks: task number, success/failure, retry count
 - Plan file is the single source of truth for progress — always re-read it
@@ -259,4 +264,5 @@ python3 ~/.config/opencode/skills/exec/scripts/stats.py "$OPENCODE_SESSION_ID" <
 - Review phases use the `reviewer` subagent (read-only). Task work, fixes, and finalize use the `implementer` subagent
 - After reading a prompt file, substitute all placeholders before passing to subagent (see Placeholder Substitution)
 - Subagents run with NO human available — they must NEVER ask the user a question (no `question` tool, no pausing for input). They decide judgment calls the plan does not settle from the project's lint rules, AGENTS.md, and code conventions, and log each as a `[decision]`/`[deviation]` line for the completion report
+- This workflow is Git-only. The scripts, branch detection, and finalize steps assume git.
 - In worktree mode (`worktree_mode = true`) the main working directory is never touched — no branch is created or checked out there and no changes land there; all git operations run inside the worktree, and Step 4's create-branch.sh is skipped

@@ -21,3 +21,10 @@
 # Code exploration
 
 - If given link to some Git repo that you will need to explore, clone it to /tmp subdirectory and explore locally.
+
+# OpenCode workflow
+
+- The main agent is `build`. It handles design dialogue, planning, implementation, and meta workflows.
+- Skills and commands carry the mode: `/brainstorm`, `/planning/make`, `/planning/exec`, `/planning/exec-fast`, `/learn`, `/backlog`, and `/research` run on `build`.
+- Do not switch primary agents mid-session. A switch changes the system prompt and invalidates the provider prompt cache.
+- Meta workflows (`learn`, `backlog`, `research`) run on `build`.

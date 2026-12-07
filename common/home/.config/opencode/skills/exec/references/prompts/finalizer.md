@@ -1,6 +1,6 @@
 # Finalize prompt
 
-Use this for the finalize agent after all reviews pass (replace `DEFAULT_BRANCH`, `PLAN_FILE_PATH`, `PROGRESS_FILE_PATH`, and `~/.config/opencode`):
+Use this for the finalize agent after all reviews pass (replace `DEFAULT_BRANCH`, `PLAN_FILE_PATH`, and `PROGRESS_FILE_PATH`):
 
 ```
 Post-completion finalize step. Organize commits for merge.

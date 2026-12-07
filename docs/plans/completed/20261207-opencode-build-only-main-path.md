@@ -203,16 +203,16 @@ This fixes the stale-local-`master` case and benefits exec.
 - Modify: `common/home/.config/opencode/commands/brainstorm.md`
 - Modify: `common/home/.config/opencode/opencode.json`
 
-- [ ] create `skills/brainstorm/SKILL.md` with `name: brainstorm`, a trigger-rich description, and the full process moved from `agents/brainstorm.md`
-- [ ] add the read-only boundary: no code or plan edits during the dialogue; one question at a time; YAGNI; validate the design section by section
-- [ ] add the full custom-rules loading and management block for `.opencode/brainstorm-rules.md` and `~/.config/opencode/brainstorm-rules.md`
-- [ ] add the next-step menu: Write plan / Implement now / Done. Write plan tells the user to run `/planning/make` with context; Implement now continues in this session; Done stops
-- [ ] add the `git status --porcelain` check before implementation and report files outside `docs/plans/`
-- [ ] replace `commands/brainstorm.md` with a thin `agent: build` command that loads the skill and passes `$ARGUMENTS`
-- [ ] add `agents.build.model` = `opencode-go/deepseek-v4.1-flash#max` to `opencode.json`; keep the other settings
-- [ ] delete `agents/brainstorm.md`
-- [ ] static checks: `rg 'agent: brainstorm' common/home/.config/opencode/` returns nothing; the skill file exists with `name: brainstorm`; the command contains `agent: build` and `Load the \`brainstorm\` skill`; `python3 -m json.tool common/home/.config/opencode/opencode.json` passes; `rg 'deepseek-v4.1-flash#max' common/home/.config/opencode/opencode.json` matches; dry-read both
-- [ ] run checks - must pass before Task 2
+- [x] create `skills/brainstorm/SKILL.md` with `name: brainstorm`, a trigger-rich description, and the full process moved from `agents/brainstorm.md`
+- [x] add the read-only boundary: no code or plan edits during the dialogue; one question at a time; YAGNI; validate the design section by section
+- [x] add the full custom-rules loading and management block for `.opencode/brainstorm-rules.md` and `~/.config/opencode/brainstorm-rules.md`
+- [x] add the next-step menu: Write plan / Implement now / Done. Write plan tells the user to run `/planning/make` with context; Implement now continues in this session; Done stops
+- [x] add the `git status --porcelain` check before implementation and report files outside `docs/plans/`
+- [x] replace `commands/brainstorm.md` with a thin `agent: build` command that loads the skill and passes `$ARGUMENTS`
+- [x] add `agents.build.model` = `opencode-go/deepseek-v4.1-flash#max` to `opencode.json`; keep the other settings
+- [x] delete `agents/brainstorm.md`
+- [x] static checks: `rg 'agent: brainstorm' common/home/.config/opencode/` returns nothing; the skill file exists with `name: brainstorm`; the command contains `agent: build` and `Load the \`brainstorm\` skill`; `python3 -m json.tool common/home/.config/opencode/opencode.json` passes; `rg 'deepseek-v4.1-flash#max' common/home/.config/opencode/opencode.json` matches; dry-read both
+- [x] run checks - must pass before Task 2
 
 ### Task 2: Convert make to build-only and use native review comments
 
@@ -220,16 +220,16 @@ This fixes the stale-local-`master` case and benefits exec.
 - Delete: `common/home/.config/opencode/agents/planner.md`
 - Modify: `common/home/.config/opencode/commands/planning/make.md`
 
-- [ ] change the command frontmatter from `agent: planner` to `agent: build`
-- [ ] add the planning boundary and plan lifecycle: edit only `docs/plans/**`; never implement code while planning; live plans at the root; completed plans move during exec; checkboxes are the only state; no index or status field
-- [ ] add the `Interactive review` option with the native Review-view comment loop from Technical Details
-- [ ] keep the editor-diff fallback for clients without line comments
-- [ ] keep `Auto review`; update the `Implement` menu so Interactive continues in this session, and Autonomous/Fast tell the user to run the matching command
-- [ ] remove the switch-to-build instruction (the old line has backticks around `build`) and `The planner cannot edit code`
-- [ ] add the `git status --porcelain` check after plan creation and report files outside `docs/plans/`
-- [ ] delete `agents/planner.md`
-- [ ] static checks: `rg 'agent: planner' common/home/.config/opencode/` returns nothing; `rg 'OpenCode Review|Review view' common/home/.config/opencode/commands/planning/make.md` finds the native loop; `rg 'switch to the' common/home/.config/opencode/commands/planning/make.md` returns nothing; `rg 'planner cannot edit code' common/home/.config/opencode/commands/planning/make.md` returns nothing; dry-read the command
-- [ ] run checks - must pass before Task 3
+- [x] change the command frontmatter from `agent: planner` to `agent: build`
+- [x] add the planning boundary and plan lifecycle: edit only `docs/plans/**`; never implement code while planning; live plans at the root; completed plans move during exec; checkboxes are the only state; no index or status field
+- [x] add the `Interactive review` option with the native Review-view comment loop from Technical Details
+- [x] keep the editor-diff fallback for clients without line comments
+- [x] keep `Auto review`; update the `Implement` menu so Interactive continues in this session, and Autonomous/Fast tell the user to run the matching command
+- [x] remove the switch-to-build instruction (the old line has backticks around `build`) and `The planner cannot edit code`
+- [x] add the `git status --porcelain` check after plan creation and report files outside `docs/plans/`
+- [x] delete `agents/planner.md`
+- [x] static checks: `rg 'agent: planner' common/home/.config/opencode/` returns nothing; `rg 'OpenCode Review|Review view' common/home/.config/opencode/commands/planning/make.md` finds the native loop; `rg 'switch to the' common/home/.config/opencode/commands/planning/make.md` returns nothing; `rg 'planner cannot edit code' common/home/.config/opencode/commands/planning/make.md` returns nothing; dry-read the command
+- [x] run checks - must pass before Task 3
 
 ### Task 3: Convert exec and exec-fast to build-only
 
@@ -241,13 +241,13 @@ This fixes the stale-local-`master` case and benefits exec.
 - Modify: `common/home/.config/opencode/skills/exec/SKILL.md`
 - Modify: `common/home/.config/opencode/skills/exec-fast/SKILL.md`
 
-- [ ] `commands/planning/exec.md`: `agent: build`; add the orchestrator boundary: never edit code; one `implementer` per task; `reviewer` for reviews; verify by plan checkboxes and lint/test runs; never read code to debug; report decisions and deviations
-- [ ] `commands/planning/exec-fast.md`: `agent: build`; add the single-implementer boundary: write code, tests, and plan checkboxes yourself; no task subagents; only `reviewer` in the optional review; validate before every commit; no push or deploy; stop on repeated task failure
-- [ ] `skills/exec/SKILL.md`: confirm or add the same orchestrator rules in Key rules; remove stale agent references
-- [ ] `skills/exec-fast/SKILL.md`: confirm or add the same single-implementer rules in Key rules; remove stale agent references
-- [ ] delete `agents/executor.md` and `agents/builder.md`
-- [ ] static checks: `rg 'agent: executor|agent: builder' common/home/.config/opencode/` returns nothing; dry-read both commands and skills. The aggregate debug check is Task 9.
-- [ ] run checks - must pass before Task 4
+- [x] `commands/planning/exec.md`: `agent: build`; add the orchestrator boundary: never edit code; one `implementer` per task; `reviewer` for reviews; verify by plan checkboxes and lint/test runs; never read code to debug; report decisions and deviations
+- [x] `commands/planning/exec-fast.md`: `agent: build`; add the single-implementer boundary: write code, tests, and plan checkboxes yourself; no task subagents; only `reviewer` in the optional review; validate before every commit; no push or deploy; stop on repeated task failure
+- [x] `skills/exec/SKILL.md`: confirm or add the same orchestrator rules in Key rules; remove stale agent references
+- [x] `skills/exec-fast/SKILL.md`: confirm or add the same single-implementer rules in Key rules; remove stale agent references
+- [x] delete `agents/executor.md` and `agents/builder.md`
+- [x] static checks: `rg 'agent: executor|agent: builder' common/home/.config/opencode/` returns nothing; dry-read both commands and skills. The aggregate debug check is Task 9.
+- [x] run checks - must pass before Task 4
 
 ### Task 4: Update OpenCode default agent and global workflow note
 
@@ -255,22 +255,22 @@ This fixes the stale-local-`master` case and benefits exec.
 - Modify: `common/home/.config/opencode/opencode.json`
 - Modify: `common/home/.config/AGENTS.md`
 
-- [ ] add `default_agent: build`
-- [ ] add `instructions: ["AGENTS.local.md"]`; keep `agents.build.model` and `agents.general.model`
-- [ ] add a short OpenCode workflow section to `common/home/.config/AGENTS.md`: main agent is build; skills and commands carry the mode; do not switch primary agents mid-session; meta workflows run on build
-- [ ] validate JSON with `python3 -m json.tool`; dry-read the changed files. The aggregate debug check is Task 9.
-- [ ] run checks - must pass before Task 5
+- [x] add `default_agent: build`
+- [x] add `instructions: ["AGENTS.local.md"]`; keep `agents.build.model` and `agents.general.model`
+- [x] add a short OpenCode workflow section to `common/home/.config/AGENTS.md`: main agent is build; skills and commands carry the mode; do not switch primary agents mid-session; meta workflows run on build
+- [x] validate JSON with `python3 -m json.tool`; dry-read the changed files. The aggregate debug check is Task 9.
+- [x] run checks - must pass before Task 5
 
 ### Task 5: Harden detect-branch.sh
 
 **Files:**
 - Modify: `common/home/.config/opencode/skills/exec/scripts/detect-branch.sh`
 
-- [ ] implement the remote-first order from Technical Details
-- [ ] keep `develop` as a local fallback after `master`, `main`, and `trunk`
-- [ ] keep the final `main` fallback
-- [ ] static checks: `bash -n`; manual temp-repo checks for origin/HEAD, stale local master vs remote main, local main only, and no-git fallback
-- [ ] run checks - must pass before Task 6
+- [x] implement the remote-first order from Technical Details
+- [x] keep `develop` as a local fallback after `master`, `main`, and `trunk`
+- [x] keep the final `main` fallback
+- [x] static checks: `bash -n`; manual temp-repo checks for origin/HEAD, stale local master vs remote main, local main only, and no-git fallback
+- [x] run checks - must pass before Task 6
 
 ### Task 6: Add the learn skill and command
 
@@ -292,49 +292,49 @@ This fixes the stale-local-`master` case and benefits exec.
 - Create: `common/home/.config/opencode/skills/backlog/SKILL.md`
 - Create: `common/home/.config/opencode/commands/backlog.md`
 
-- [ ] create `skills/backlog/SKILL.md` with `name: backlog`, a trigger-rich description, the store path, item format, and `git rm` lifecycle
-- [ ] implement the list, slug, and `--all` flows with briefing, `where` verification, ordering, and stale-item reporting
-- [ ] implement the append flow: offer, branch guard through `detect-branch.sh`, dedupe, create the directory only after the branch check, staged-index check, exact-path staging, commit-and-push offer, and no auto-commit
-- [ ] implement the inline fix flow: tests, formatters, linters, `git rm` in the same commit, and commit only with user authorization
-- [ ] add the Git-only refusal: outside a Git repository, say so and stop; do not improvise another VCS
-- [ ] add the hard rules: no PR or issue posting, no auto-commit, no unrelated commit, no fix without asking, prefer delete to demote
-- [ ] create `commands/backlog.md` with `agent: build` and a body that loads the `backlog` skill with `$ARGUMENTS`
-- [ ] static checks: `rg 'Git only'`, `rg 'git diff --cached --name-only'`, `rg 'detect-branch.sh'`, and `rg -- '--all'` in `skills/backlog/SKILL.md`; `rg 'Load the \`backlog\` skill'` in `commands/backlog.md`; dry-read both
-- [ ] run checks - must pass before Task 8
+- [x] create `skills/backlog/SKILL.md` with `name: backlog`, a trigger-rich description, the store path, item format, and `git rm` lifecycle
+- [x] implement the list, slug, and `--all` flows with briefing, `where` verification, ordering, and stale-item reporting
+- [x] implement the append flow: offer, branch guard through `detect-branch.sh`, dedupe, create the directory only after the branch check, staged-index check, exact-path staging, commit-and-push offer, and no auto-commit
+- [x] implement the inline fix flow: tests, formatters, linters, `git rm` in the same commit, and commit only with user authorization
+- [x] add the Git-only refusal: outside a Git repository, say so and stop; do not improvise another VCS
+- [x] add the hard rules: no PR or issue posting, no auto-commit, no unrelated commit, no fix without asking, prefer delete to demote
+- [x] create `commands/backlog.md` with `agent: build` and a body that loads the `backlog` skill with `$ARGUMENTS`
+- [x] static checks: `rg 'Git only'`, `rg 'git diff --cached --name-only'`, `rg 'detect-branch.sh'`, and `rg -- '--all'` in `skills/backlog/SKILL.md`; `rg 'Load the \`backlog\` skill'` in `commands/backlog.md`; dry-read both
+- [x] run checks - must pass before Task 8
 
 ### Task 8: Add the research command
 
 **Files:**
 - Create: `common/home/.config/opencode/commands/research.md`
 
-- [ ] create the command with `agent: build`, a description, and output `docs/<topic>.md`; no `docs/research/` directory
-- [ ] add scope questions, evidence gathering, `/tmp/opencode/research/<slug>/` scratch, citations, and the document format from Technical Details
-- [ ] enforce no repo code, test, plan, backlog, or `AGENTS.md` edits; ask before overwriting an existing doc; no auto-commit
-- [ ] add the follow-up handoff to `/planning/make` or `/backlog`
-- [ ] static checks: `rg 'docs/<topic>.md'`, `rg '/tmp/opencode/research/'`, and `rg 'Do not edit code'` in `commands/research.md`; confirm `skills/research` does not exist; dry-read the command
-- [ ] run checks - must pass before Task 9
+- [x] create the command with `agent: build`, a description, and output `docs/<topic>.md`; no `docs/research/` directory
+- [x] add scope questions, evidence gathering, `/tmp/opencode/research/<slug>/` scratch, citations, and the document format from Technical Details
+- [x] enforce no repo code, test, plan, backlog, or `AGENTS.md` edits; ask before overwriting an existing doc; no auto-commit
+- [x] add the follow-up handoff to `/planning/make` or `/backlog`
+- [x] static checks: `rg 'docs/<topic>.md'`, `rg '/tmp/opencode/research/'`, and `rg 'Do not edit code'` in `commands/research.md`; confirm `skills/research` does not exist; dry-read the command
+- [x] run checks - must pass before Task 9
 
 ### Task 9: Verify acceptance criteria
 
-- [ ] confirm the skills exist with valid frontmatter: `skills/brainstorm/SKILL.md`, `skills/learn/SKILL.md`, `skills/backlog/SKILL.md`, `skills/exec/SKILL.md`, `skills/exec-fast/SKILL.md`; `skills/research` does not exist
-- [ ] confirm the thin commands load their skills: `commands/brainstorm.md` → `brainstorm`, `commands/learn.md` → `learn`, `commands/backlog.md` → `backlog`, `commands/planning/exec.md` → `exec`, `commands/planning/exec-fast.md` → `exec-fast`
-- [ ] build a temporary config copy: `tmp=$(mktemp -d); cp -a common/home/.config/opencode "$tmp/opencode"; cp common/home/.config/AGENTS.md "$tmp/AGENTS.md"`
-- [ ] run `XDG_CONFIG_HOME="$tmp" opencode debug agents --standalone`; `brainstorm`, `planner`, `executor`, and `builder` are absent; non-hidden primaries are `build`, `plan`, and `learning`; hidden maintenance primaries may exist; `implementer`, `reviewer`, and `plan-review` are present with the agreed models
-- [ ] run `XDG_CONFIG_HOME="$tmp" opencode debug config --standalone`; `default_agent` is `build`, `instructions` contains `AGENTS.local.md`, and `agents.build.model` is `opencode-go/deepseek-v4.1-flash#max`
-- [ ] run `rg 'agent: brainstorm|agent: planner|agent: executor|agent: builder'` under `common/home/.config/opencode/`; expect no matches
-- [ ] run `rg 'agents/(brainstorm|planner|executor|builder)'` under `common/home/.config/opencode/`; expect no matches
-- [ ] run `bash -n` on every changed shell script and `python3 -m json.tool` on `opencode.json`
-- [ ] dry-read every changed skill and command; check step order, boundaries, no unresolved placeholders, and no `switch to build` text
-- [ ] run `git status --porcelain`; confirm only intended files changed
-- [ ] remove the temporary config copy
-- [ ] run checks - must pass before Task 10
+- [x] confirm the skills exist with valid frontmatter: `skills/brainstorm/SKILL.md`, `skills/learn/SKILL.md`, `skills/backlog/SKILL.md`, `skills/exec/SKILL.md`, `skills/exec-fast/SKILL.md`; `skills/research` does not exist
+- [x] confirm the thin commands load their skills: `commands/brainstorm.md` → `brainstorm`, `commands/learn.md` → `learn`, `commands/backlog.md` → `backlog`, `commands/planning/exec.md` → `exec`, `commands/planning/exec-fast.md` → `exec-fast`
+- [x] build a temporary config copy: `tmp=$(mktemp -d); cp -a common/home/.config/opencode "$tmp/opencode"; cp common/home/.config/AGENTS.md "$tmp/AGENTS.md"`
+- [x] run `XDG_CONFIG_HOME="$tmp" opencode debug agents --standalone`; `brainstorm`, `planner`, `executor`, and `builder` are absent; non-hidden primaries are `build`, `plan`, and `learning`; hidden maintenance primaries may exist; `implementer`, `reviewer`, and `plan-review` are present with the agreed models
+- [x] run `XDG_CONFIG_HOME="$tmp" opencode debug config --standalone`; `default_agent` is `build`, `instructions` contains `AGENTS.local.md`, and `agents.build.model` is `opencode-go/deepseek-v4.1-flash#max`
+- [x] run `rg 'agent: brainstorm|agent: planner|agent: executor|agent: builder'` under `common/home/.config/opencode/`; expect no matches
+- [x] run `rg 'agents/(brainstorm|planner|executor|builder)'` under `common/home/.config/opencode/`; expect no matches
+- [x] run `bash -n` on every changed shell script and `python3 -m json.tool` on `opencode.json`
+- [x] dry-read every changed skill and command; check step order, boundaries, no unresolved placeholders, and no `switch to build` text
+- [x] run `git status --porcelain`; confirm only intended files changed
+- [x] remove the temporary config copy
+- [x] run checks - must pass before Task 10
 
 ### Task 10: Update documentation and move the plan
 
-- [ ] verify the global `AGENTS.md` workflow section is accurate
-- [ ] confirm no README update is needed in this dotfiles repo
-- [ ] move this plan to `docs/plans/completed/`
-- [ ] run the final static checks after the move
+- [x] verify the global `AGENTS.md` workflow section is accurate
+- [x] confirm no README update is needed in this dotfiles repo
+- [x] move this plan to `docs/plans/completed/`
+- [x] run the final static checks after the move
 
 ## Post-Completion
 
