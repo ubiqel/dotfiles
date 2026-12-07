@@ -8,7 +8,7 @@ StartLimitIntervalSec=0
 Type=simple
 EnvironmentFile=%h/.config/opencode/server.env
 Environment=PATH=%h/.local/bin:/usr/local/bin:/usr/bin:/bin
-ExecStart=/usr/bin/opencode serve --hostname 127.0.0.1 --port 4096
+ExecStart=/usr/bin/opencode serve --service --hostname 127.0.0.1 --port 4096
 Restart=always
 RestartSec=3
 TimeoutStopSec=15
