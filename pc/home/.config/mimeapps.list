@@ -140,6 +140,8 @@ x-scheme-handler/mid=;
 x-scheme-handler/tonsite=org.telegram.desktop.desktop;
 x-scheme-handler/webcal=;
 x-scheme-handler/webcals=;
+x-scheme-handler/opencode=ai.opencode.desktop.desktop;
+
 [Default Applications]
 application/pdf=org.pwmt.zathura.desktop;
 application/x-extension-htm=firefox.desktop;
@@ -300,3 +302,9 @@ x-scheme-handler/t3code=com.t3tools.T3Code.desktop;
 x-scheme-handler/terminal=com.mitchellh.ghostty.desktop;
 x-scheme-handler/todoist=todoist.desktop;
 x-scheme-handler/tonsite=org.telegram.desktop.desktop;
+x-scheme-handler/clash=flclash-url-handler.desktop
+x-scheme-handler/clashmeta=flclash-url-handler.desktop
+x-scheme-handler/flclash=flclash-url-handler.desktop
+x-scheme-handler/flclashx=flclash-url-handler.desktop
+x-scheme-handler/clashx=flclash-url-handler.desktop
+x-scheme-handler/opencode=ai.opencode.desktop.desktop
