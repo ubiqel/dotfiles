@@ -1,3 +1,4 @@
 server.env
 service.json
+.service.json.*
 AGENTS.local.md

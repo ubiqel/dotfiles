@@ -22,6 +22,10 @@ end
 # helper also repairs a host that still has stow's per-file links.
 bash "$STOW_DIR/scripts/link-opencode.sh"; or exit 1
 
+# service.json owns bind and auth. Create it, or repair the bind address and
+# keep the password, before the unit starts.
+bash "$STOW_DIR/scripts/opencode-service-init.sh"; or exit 1
+
 # Stow only links unit files in ~/.config/systemd/user; enablement lives in
 # *.wants/ and has to be recreated on a fresh machine.
 if command -q systemctl

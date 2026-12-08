@@ -1,5 +1,8 @@
 {
   "$schema": "https://opencode.ai/config.json",
+  "warming": true,
+  "update": "disable",
+  "share": "disabled",
   "default_agent": "build",
   "instructions": ["AGENTS.local.md"],
   "agents": {

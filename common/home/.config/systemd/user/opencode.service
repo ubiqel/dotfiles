@@ -1,14 +1,15 @@
+# PC user unit. ~/.config/opencode/service.json owns bind and auth.
+# The vmbox system unit is separate; never enable this unit on the vmbox.
 [Unit]
 Description=OpenCode server
 Documentation=https://opencode.ai/docs/cli/web
-After=network.target
 StartLimitIntervalSec=0
 
 [Service]
 Type=simple
-EnvironmentFile=%h/.config/opencode/server.env
 Environment=PATH=%h/.local/bin:/usr/local/bin:/usr/bin:/bin
-ExecStart=/usr/bin/opencode serve --service --hostname 127.0.0.1 --port 4096
+ExecCondition=/usr/bin/test -s %h/.config/opencode/service.json
+ExecStart=/usr/bin/opencode serve --service
 Restart=always
 RestartSec=3
 TimeoutStopSec=15
