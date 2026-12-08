@@ -140,7 +140,6 @@ x-scheme-handler/mid=;
 x-scheme-handler/tonsite=org.telegram.desktop.desktop;
 x-scheme-handler/webcal=;
 x-scheme-handler/webcals=;
-x-scheme-handler/opencode=ai.opencode.desktop.desktop;
 
 [Default Applications]
 application/pdf=org.pwmt.zathura.desktop;
