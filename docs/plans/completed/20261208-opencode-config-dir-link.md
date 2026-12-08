@@ -89,17 +89,17 @@ This plan covers the dotfiles repo. The vmbox integration is a separate plan: `d
 - Create: `scripts/link-opencode.sh`
 - Create: `scripts/tests/test-link-opencode.sh`
 
-- [ ] write `scripts/tests/test-link-opencode.sh` first: temp fake repo, temp fake HOME, one case per behaviour, portable mode check with `find -perm 0600`, loud skip when `stow` is absent, clear pass/fail output, non-zero exit on failure
-- [ ] add cases: bare HOME with no `.config` creates the parent and one link; correct link is a no-op in both absolute and relative form; link to another path exits 1 and stays unchanged
-- [ ] add case: folded parent makes the target resolve to the source directory itself (`-ef`); helper exits 0 and deletes nothing
-- [ ] add case: real directory with source-internal symlinks, one identical duplicate, and a nested local-only file in a missing source subdirectory; helper replaces it with one link and moves the local file into the source
-- [ ] add case: local-only `service.json` mode `0600` is copied into the source with its mode preserved
-- [ ] add case: differing tracked file exits 1 with the target directory, the local file, and the source file unchanged
-- [ ] add case: second run after a successful repair exits 0 and does not change the link
-- [ ] implement `scripts/link-opencode.sh` with `#!/usr/bin/env bash`, argument parsing, source derivation, the folded-parent no-op, and missing/correct/wrong-link handling
-- [ ] implement the real-directory classifier and the clean migration path: create missing source parents, copy through a verified temp file, no `rm -rf`, abort on every conflict before mutation
-- [ ] make the helper executable with `chmod +x`, then assert `git ls-files -s scripts/link-opencode.sh` reports mode `100755`
-- [ ] run `scripts/tests/test-link-opencode.sh` - all cases must pass before task 2
+- [x] write `scripts/tests/test-link-opencode.sh` first: temp fake repo, temp fake HOME, one case per behaviour, portable mode check with `find -perm 0600`, loud skip when `stow` is absent, clear pass/fail output, non-zero exit on failure
+- [x] add cases: bare HOME with no `.config` creates the parent and one link; correct link is a no-op in both absolute and relative form; link to another path exits 1 and stays unchanged
+- [x] add case: folded parent makes the target resolve to the source directory itself (`-ef`); helper exits 0 and deletes nothing
+- [x] add case: real directory with source-internal symlinks, one identical duplicate, and a nested local-only file in a missing source subdirectory; helper replaces it with one link and moves the local file into the source
+- [x] add case: local-only `service.json` mode `0600` is copied into the source with its mode preserved
+- [x] add case: differing tracked file exits 1 with the target directory, the local file, and the source file unchanged
+- [x] add case: second run after a successful repair exits 0 and does not change the link
+- [x] implement `scripts/link-opencode.sh` with `#!/usr/bin/env bash`, argument parsing, source derivation, the folded-parent no-op, and missing/correct/wrong-link handling
+- [x] implement the real-directory classifier and the clean migration path: create missing source parents, copy through a verified temp file, no `rm -rf`, abort on every conflict before mutation
+- [x] make the helper executable with `chmod +x`, then assert `git ls-files -s scripts/link-opencode.sh` reports mode `100755`
+- [x] run `scripts/tests/test-link-opencode.sh` - all cases must pass before task 2
 
 ### Task 2: Add the stow ignore rule and local instructions ignore
 
@@ -108,12 +108,12 @@ This plan covers the dotfiles repo. The vmbox integration is a separate plan: `d
 - Modify: `common/home/.config/opencode/.gitignore`
 - Modify: `scripts/tests/test-link-opencode.sh`
 
-- [ ] add a failing test case first: copy the real `.stow-local-ignore` into a fake package, create a real directory with a local-only `service.json`, run `stow -R --no-folding`, and assert the directory and file are untouched
-- [ ] add a second failing test case: start with a directory symlink, run `stow -R --no-folding`, and assert the link survives
-- [ ] create `common/home/.stow-local-ignore` with the exact stow 2.4.1 default list, `\.DS_Store`, and `^/\.config/opencode($|/)`; comment that the local list replaces the built-in list and overrides `~/.stow-global-ignore`
-- [ ] add `AGENTS.local.md` to `common/home/.config/opencode/.gitignore`
-- [ ] run `scripts/tests/test-link-opencode.sh` - all cases must pass before task 3
-- [ ] run `git check-ignore -v common/home/.config/opencode/service.json` and confirm the existing rule still ignores it
+- [x] add a failing test case first: copy the real `.stow-local-ignore` into a fake package, create a real directory with a local-only `service.json`, run `stow -R --no-folding`, and assert the directory and file are untouched
+- [x] add a second failing test case: start with a directory symlink, run `stow -R --no-folding`, and assert the link survives
+- [x] create `common/home/.stow-local-ignore` with the exact stow 2.4.1 default list, `\.DS_Store`, and `^/\.config/opencode($|/)`; comment that the local list replaces the built-in list and overrides `~/.stow-global-ignore`
+- [x] add `AGENTS.local.md` to `common/home/.config/opencode/.gitignore`
+- [x] run `scripts/tests/test-link-opencode.sh` - all cases must pass before task 3
+- [x] run `git check-ignore -v common/home/.config/opencode/service.json` and confirm the existing rule still ignores it
 
 ### Task 3: Replace the pc and mac stow-specific opencode handling
 
@@ -122,28 +122,28 @@ This plan covers the dotfiles repo. The vmbox integration is a separate plan: `d
 - Modify: `scripts/stow_pc.sh`
 - Modify: `scripts/stow_mac.sh`
 
-- [ ] write `scripts/tests/test-stow-scripts.sh` first: copy both stow scripts and a fake failing `scripts/link-opencode.sh` into a temp tree, stub `stow` and `systemctl` on `PATH`, run each script with a temp `HOME`, and assert non-zero exit with no `systemctl` marker
-- [ ] in `scripts/stow_pc.sh`, remove the `ignore_opencode` variable, the `--ignore` flag, and the inline symlink block
-- [ ] call `bash "$STOW_DIR/scripts/link-opencode.sh"; or exit 1` after the profile loop, before `systemctl enable`
-- [ ] keep a short comment that explains why opencode is one directory link and points at the helper
-- [ ] in `scripts/stow_mac.sh`, call `bash "$STOW_DIR/scripts/link-opencode.sh"; or exit 1` after both stow runs
-- [ ] run `scripts/tests/test-stow-scripts.sh` - must pass before task 4
-- [ ] run `fish -n scripts/stow_pc.sh` and `fish -n scripts/stow_mac.sh` - both must pass before task 4
-- [ ] run `scripts/tests/test-link-opencode.sh` - all cases must pass before task 4
+- [x] write `scripts/tests/test-stow-scripts.sh` first: copy both stow scripts and a fake failing `scripts/link-opencode.sh` into a temp tree, stub `stow` and `systemctl` on `PATH`, run each script with a temp `HOME`, and assert non-zero exit with no `systemctl` marker
+- [x] in `scripts/stow_pc.sh`, remove the `ignore_opencode` variable, the `--ignore` flag, and the inline symlink block
+- [x] call `bash "$STOW_DIR/scripts/link-opencode.sh"; or exit 1` after the profile loop, before `systemctl enable`
+- [x] keep a short comment that explains why opencode is one directory link and points at the helper
+- [x] in `scripts/stow_mac.sh`, call `bash "$STOW_DIR/scripts/link-opencode.sh"; or exit 1` after both stow runs
+- [x] run `scripts/tests/test-stow-scripts.sh` - must pass before task 4
+- [x] run `fish -n scripts/stow_pc.sh` and `fish -n scripts/stow_mac.sh` - both must pass before task 4
+- [x] run `scripts/tests/test-link-opencode.sh` - all cases must pass before task 4
 
 ### Task 4: Verify acceptance criteria
 
 **Files:**
 - Modify: `scripts/tests/test-link-opencode.sh` or `scripts/tests/test-stow-scripts.sh` only if a gap is found
 
-- [ ] verify every Overview requirement is implemented
-- [ ] verify the helper handles a missing target, a correct link, a folded-parent same-directory, a wrong link, a real directory, a conflict, and a rerun
-- [ ] verify a local-only file in a missing source subdirectory is preserved, not only `service.json` at the top level
-- [ ] verify the helper and both test scripts use bash 3.2 syntax and no GNU-only tools; inspect for `readlink -f`, `realpath --relative-to`, `mapfile`, `stat -c`, associative arrays, `${var,,}`, `&>>`, and negative array indexing
-- [ ] run `scripts/tests/test-link-opencode.sh`
-- [ ] run `scripts/tests/test-stow-scripts.sh`
-- [ ] run `fish -n scripts/stow_pc.sh` and `fish -n scripts/stow_mac.sh`
-- [ ] run `git diff --check`
+- [x] verify every Overview requirement is implemented
+- [x] verify the helper handles a missing target, a correct link, a folded-parent same-directory, a wrong link, a real directory, a conflict, and a rerun
+- [x] verify a local-only file in a missing source subdirectory is preserved, not only `service.json` at the top level
+- [x] verify the helper and both test scripts use bash 3.2 syntax and no GNU-only tools; inspect for `readlink -f`, `realpath --relative-to`, `mapfile`, `stat -c`, associative arrays, `${var,,}`, `&>>`, and negative array indexing
+- [x] run `scripts/tests/test-link-opencode.sh`
+- [x] run `scripts/tests/test-stow-scripts.sh`
+- [x] run `fish -n scripts/stow_pc.sh` and `fish -n scripts/stow_mac.sh`
+- [x] run `git diff --check`
 
 ### Task 5: Finalize comments and close the plan
 
@@ -153,11 +153,11 @@ This plan covers the dotfiles repo. The vmbox integration is a separate plan: `d
 - Modify: `scripts/stow_mac.sh` comments
 - Move: `docs/plans/20261208-opencode-config-dir-link.md`
 
-- [ ] confirm the helper usage text states the `--target` contract and the exit behavior
-- [ ] confirm the stow script comments explain the ignore rule and the helper call
-- [ ] confirm no comment claims a relative symlink or GNU-only behavior that the code does not do
-- [ ] run `scripts/tests/test-link-opencode.sh` and `scripts/tests/test-stow-scripts.sh` one final time
-- [ ] move this plan to `docs/plans/completed/`
+- [x] confirm the helper usage text states the `--target` contract and the exit behavior
+- [x] confirm the stow script comments explain the ignore rule and the helper call
+- [x] confirm no comment claims a relative symlink or GNU-only behavior that the code does not do
+- [x] run `scripts/tests/test-link-opencode.sh` and `scripts/tests/test-stow-scripts.sh` one final time
+- [x] move this plan to `docs/plans/completed/`
 
 ## Post-Completion
 *Items requiring manual intervention or external systems - no checkboxes, informational only*
@@ -166,8 +166,8 @@ This plan covers the dotfiles repo. The vmbox integration is a separate plan: `d
 - On the PC: run `scripts/stow_pc.sh`, then `readlink ~/.config/opencode`; it must name `common/home/.config/opencode`.
 - On the Mac: run `scripts/stow_mac.sh`, then `readlink ~/.config/opencode`; it must name the repo path even when the target already existed.
 - On the current VM: run `bash scripts/link-opencode.sh`, confirm `~/.config/opencode` is one symlink, `service.json` moved into the repo tree with mode `0600`, and `git -C /opt/dotfiles status` shows no untracked `service.json`.
-- Migration preserves every local-only file, so it can move an unexpected file into the repo tree. Check `git -C /opt/dotfiles status` after the first repair. Commit or ignore an unexpected untracked path; otherwise a later upstream commit at the same path blocks `git pull --ff-only` in `vmbox-sync`.
-- Push the dotfiles commit before the vmbox change merges, so images built from `origin/main` contain the helper and the ignore rule.
+- Migration preserves every local-only file, so it can move an unexpected file into the repo tree. The helper prints each copied path and warns when the repo does not ignore it. Check the content, then add it to `common/home/.config/opencode/.gitignore`; never commit an unexpected path blindly. An untracked path also blocks `git pull --ff-only` in `vmbox-sync` when a later upstream commit uses the same path.
+- Push the dotfiles commit before merging the vmbox change, because the vmbox scripts call the helper. Do not build new images between the two merges: old vmbox scripts stow `common` without calling the helper, and the new ignore rule makes stow skip `.config/opencode`, so such an image has no opencode config at all. Merge both changes before the next image build; existing VMs only need the ignore rule plus one manual helper run.
 
 **External system updates**
 - The vmbox plan `docs/plans/20261208-vmbox-opencode-config-dir-link.md` in `/home/sbx/projects/vmbox` calls this helper from `setup-image.sh` and `vmbox-sync`.

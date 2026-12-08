@@ -1,0 +1,32 @@
+# This local ignore list replaces stow's built-in default list and overrides
+# ~/.stow-global-ignore, so the built-in patterns are repeated below.
+#
+# .config/opencode must stay one directory symlink. opencode replaces per-file
+# symlinks with real files, and `stow -R` would otherwise turn the directory
+# link into per-file links again. scripts/link-opencode.sh creates and repairs
+# that link; this rule keeps every stow run, including restow, away from it.
+
+RCS
+.+,v
+
+CVS
+\.\#.+
+\.cvsignore
+
+\.svn
+_darcs
+\.hg
+
+\.git
+\.gitignore
+\.gitmodules
+
+.+~
+\#.*\#
+
+^/README.*
+^/LICENSE.*
+^/COPYING
+
+\.DS_Store
+^/\.config/opencode($|/)
