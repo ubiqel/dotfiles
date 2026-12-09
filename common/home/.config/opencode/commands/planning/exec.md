@@ -1,6 +1,7 @@
 ---
 description: Execute an approved implementation plan
 agent: build
+model: opencode-go/deepseek-v4.1-flash#max
 ---
 
 Load the `exec` skill.

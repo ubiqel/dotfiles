@@ -2,7 +2,7 @@
 name: plan-review
 description: "Validates an implementation plan in docs/plans/ before execution: completeness, correctness, over-engineering, testing, conventions. Asks which plan when unclear."
 mode: subagent
-model: opencode-go/glm-5.3#high
+model: opencode-go/step-5
 permissions:
   - action: edit
     resource: "*"

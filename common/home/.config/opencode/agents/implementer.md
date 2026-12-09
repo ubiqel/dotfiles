@@ -1,7 +1,7 @@
 ---
 description: Implements plan tasks and review fixes. Edits code, runs validation, commits.
 mode: subagent
-model: opencode-go/deepseek-v4.1-flash#high
+model: opencode-go/deepseek-v4.1-flash#max
 permissions:
   - action: edit
     resource: "*"

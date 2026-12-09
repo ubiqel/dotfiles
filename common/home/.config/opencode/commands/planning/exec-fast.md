@@ -1,6 +1,7 @@
 ---
 description: Execute a plan uninterrupted in one context, with an optional one-pass review
 agent: build
+model: opencode-go/deepseek-v4.1-flash#max
 ---
 
 Load the `exec-fast` skill.

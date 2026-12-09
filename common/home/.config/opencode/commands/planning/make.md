@@ -1,6 +1,7 @@
 ---
 description: Create structured implementation plan in docs/plans/
 agent: build
+model: opencode-go/glm-5.3#max
 ---
 
 # Implementation Plan Creation
