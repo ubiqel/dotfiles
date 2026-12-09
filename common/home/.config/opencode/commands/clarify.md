@@ -3,4 +3,4 @@ description: Clarify user confusion and classify it as misunderstanding, docs ga
 agent: build
 ---
 
-Load the `clarify` skill. Arguments: $ARGUMENTS.
+Load the `clarify` skill.

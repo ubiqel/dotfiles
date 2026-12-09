@@ -9,7 +9,7 @@ Execute plan file tasks sequentially, each in an isolated subagent.
 
 ## Arguments
 
-- `$ARGUMENTS` — path to the plan file, supplied by the `/planning/exec` command. If it is missing, ask the user to pick from `docs/plans/` (excluding `completed/`).
+- The command arguments are the plan file path. The `/planning/exec` command appends them to the prompt. If the path is missing, ask the user to pick from `docs/plans/` (excluding `completed/`).
 
 ## File Resolution
 
@@ -50,7 +50,7 @@ If the output is non-empty, store it as the resolved custom rules content. When 
 
 ### Step 1. Resolve plan file
 
-If `$ARGUMENTS` contains a file path, use it. Otherwise, list `.md` files in `docs/plans/`, excluding `completed/`. If exactly one plan found, use it automatically. If multiple found, ask the user to pick one with the `question` tool.
+If the command arguments contain a file path, use it. Otherwise, list `.md` files in `docs/plans/`, excluding `completed/`. If exactly one plan found, use it automatically. If multiple found, ask the user to pick one with the `question` tool.
 
 Read the plan file. Count total Task sections (`### Task N:` or `### Iteration N:`) to know the scope.
 

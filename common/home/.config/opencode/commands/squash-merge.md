@@ -3,4 +3,4 @@ description: Squash a branch into one commit, rebase, fast-forward merge, remove
 agent: build
 ---
 
-Load the `squash-merge` skill. Arguments: $ARGUMENTS.
+Load the `squash-merge` skill.

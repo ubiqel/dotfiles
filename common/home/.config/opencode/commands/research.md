@@ -5,8 +5,6 @@ agent: build
 
 # Research
 
-task: $ARGUMENTS
-
 Research the topic and write the result to `docs/<topic>.md`. Do not create a `docs/research/` directory.
 
 ## Scope

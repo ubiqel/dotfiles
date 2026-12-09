@@ -5,8 +5,6 @@ agent: build
 
 # Implementation Plan Creation
 
-task: $ARGUMENTS
-
 create an implementation plan in `docs/plans/yyyymmdd-<task-name>.md` with interactive context gathering.
 
 ## custom rules loading

@@ -11,7 +11,7 @@ Objective analysis of a statement by running two agents with opposing goals in p
 
 ### Step 1: Get the Statement
 
-`$ARGUMENTS` is the statement to analyze. If it is empty, use the `question` tool to ask for it.
+The command arguments are the statement to analyze. If they are empty, use the `question` tool to ask for it.
 
 ### Step 2: Launch Parallel Agents
 

@@ -9,7 +9,7 @@ Execute plan tasks in the current session without pausing between them. You impl
 
 ## Arguments
 
-- `$ARGUMENTS` — path to the plan file, supplied by the `/planning/exec-fast` command. If it is missing, ask the user to pick from `docs/plans/` (excluding `completed/`).
+- The command arguments are the plan file path. The `/planning/exec-fast` command appends them to the prompt. If the path is missing, ask the user to pick from `docs/plans/` (excluding `completed/`).
 
 ## Startup
 

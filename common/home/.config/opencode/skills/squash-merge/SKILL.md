@@ -12,8 +12,9 @@ All local git mutations run through `skills/squash-merge/scripts/squash-merge.sh
 
 ## Arguments
 
-- `$ARGUMENTS` — optional commit message. When present, use it verbatim. When empty, compose
-  the message yourself in step 3.
+- The command arguments are an optional commit message. The `/squash-merge` command appends
+  them to the prompt. When present, use them verbatim. When empty, compose the message
+  yourself in step 3.
 
 ## Hard rules
 
@@ -59,7 +60,7 @@ If `state=blocked`, report `blocked_reason` and stop. Change nothing.
 
 ## Step 3: Compose the commit message
 
-When `$ARGUMENTS` is non-empty, use it verbatim and go to item 4.
+When the command arguments are non-empty, use them verbatim and go to item 4.
 
 Otherwise derive the message from the branch, not from a guess:
 
