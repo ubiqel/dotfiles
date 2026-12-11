@@ -19,6 +19,9 @@
   "compaction": {
     "auto": true
   },
+  "websearch": {
+    "provider": "exa"
+  },
   "worktree": {
     "directory": ".lane/trees"
   },
